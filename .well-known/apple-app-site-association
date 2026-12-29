@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4GDAWN754A.cz.mystorie.lifestorie"],
+        "components": [{ "/": "/p/*" }]
+      }
+    ]
+  }
+}

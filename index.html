@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pozvánka do události</title>
+<style>
+  :root { --primary: #0f6e74; --chat: #e2725b; --text: #1b2629; --muted: #5d6b6e; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #eef5f5; color: var(--text); padding: 24px;
+  }
+  main {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 24px;
+    padding: 32px 24px; text-align: center; box-shadow: 0 8px 32px rgba(15, 110, 116, .12);
+  }
+  .icon { font-size: 56px; line-height: 1; }
+  h1 { font-size: 24px; margin: 16px 0 8px; }
+  p { color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+  a.btn {
+    display: block; padding: 16px; border-radius: 14px; margin: 12px 0; font-weight: 600;
+    font-size: 17px; text-decoration: none; background: var(--primary); color: #fff;
+  }
+  a.btn.secondary { background: #e3efef; color: var(--primary); }
+  .hint { font-size: 14px; margin: 20px 0 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon">📸</div>
+  <h1>Pozvánka do události</h1>
+  <p id="lead">Fotky a videa z akce na jednom místě, jen pro pozvané.</p>
+
+  <a id="open" class="btn" href="#">Otevřít v aplikaci</a>
+  <a id="android" class="btn secondary hidden" href="#">Stáhnout pro Android</a>
+  <a id="iphone" class="btn secondary hidden" href="#">Stáhnout pro iPhone</a>
+
+  <p id="note" class="hint"></p>
+</main>
+<script>
+  // Stránka pozvánky (lib/features/invites). Kdo aplikaci má, toho odkaz
+  // otevře rovnou v aplikaci (App Links / Universal Links) a sem se vůbec
+  // nedostane; tahle stránka je pro ostatní a pro prohlížeče uvnitř jiných
+  // aplikací (Viber, Messenger…), které odkaz aplikaci nepředají.
+  var PACKAGE = 'cz.mystorie.lifestorie';
+  var SCHEME = 'cz.mystorie.lifestorie.invite';
+  var IPHONE_URL = 'https://testflight.apple.com/join/QrVG3hEY'; // po vydání App Store
+
+  var m = location.pathname.match(/\/p\/([A-Za-z0-9-]{8,9})\/?$/) ||
+          location.search.match(/[?&]k=([A-Za-z0-9-]{8,9})/);
+  var code = m ? m[1].toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIos = /iPhone|iPad|iPod/i.test(ua) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var play = 'https://play.google.com/store/apps/details?id=' + PACKAGE +
+             (code ? '&referrer=' + encodeURIComponent('invite=' + code) : '');
+  var open = document.getElementById('open');
+  var android = document.getElementById('android');
+  var iphone = document.getElementById('iphone');
+  var note = document.getElementById('note');
+
+  android.href = play;
+  iphone.href = IPHONE_URL;
+
+  if (!code) {
+    open.classList.add('hidden');
+    document.getElementById('lead').textContent =
+      'Odkaz je neúplný. Požádej o novou pozvánku.';
+    android.classList.remove('hidden');
+    iphone.classList.remove('hidden');
+  } else if (isAndroid) {
+    // Má aplikaci → otevře se; nemá → Google Play s kódem (po instalaci se
+    // událost otevře sama).
+    open.href = 'intent://p/' + code + '#Intent;scheme=' + SCHEME +
+                ';package=' + PACKAGE +
+                ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    open.textContent = 'Otevřít událost';
+    note.textContent = 'Nemáš aplikaci? Tlačítko otevře Google Play a po instalaci se událost načte sama.';
+  } else if (isIos) {
+    open.href = SCHEME + '://p/' + code;
+    iphone.classList.remove('hidden');
+    note.textContent = 'Nemáš aplikaci? Stáhni si ji, přihlas se a odkaz otevři znovu.';
+  } else {
+    open.classList.add('hidden');
+    android.classList.remove('hidden');
+    iphone.classList.remove('hidden');
+    note.textContent = 'Otevři odkaz v telefonu.';
+  }
+</script>
+</body>
+</html>
