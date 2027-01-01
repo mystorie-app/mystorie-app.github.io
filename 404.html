@@ -27,6 +27,8 @@
   a.btn.secondary { background: #e3efef; color: var(--primary); }
   .hint { font-size: 14px; margin: 20px 0 0; }
   .hidden { display: none; }
+  ol.steps { text-align: left; color: var(--text); margin: 8px 0 0; padding-left: 22px; line-height: 1.5; }
+  ol.steps li { margin: 6px 0; }
 </style>
 </head>
 <body>
@@ -39,6 +41,11 @@
   <a id="android" class="btn secondary hidden" href="#">Stáhnout pro Android</a>
   <a id="iphone" class="btn secondary hidden" href="#">Stáhnout pro iPhone</a>
 
+  <ol id="steps" class="steps hidden">
+    <li>Stáhni si aplikaci <b>LifeStorie</b> tlačítkem výše.</li>
+    <li>Otevři ji a přihlas se. Událost se ti obvykle otevře sama.</li>
+    <li>Když ne, vrať se k téhle zprávě a klepni na odkaz znovu.</li>
+  </ol>
   <p id="note" class="hint"></p>
 </main>
 <script>
@@ -49,6 +56,24 @@
   var PACKAGE = 'cz.mystorie.lifestorie';
   var SCHEME = 'cz.mystorie.lifestorie.invite';
   var IPHONE_URL = 'https://testflight.apple.com/join/QrVG3hEY'; // po vydání App Store
+  // Pozvánka po instalaci na iPhonu: server si na 2 h zapamatuje kód podle
+  // připojení (RPC remember_invite, jen otisk IP), aplikace si ho po
+  // přihlášení vyzvedne (claim_invite). Publishable klíč je veřejný (je i v aplikaci).
+  var SUPABASE_URL = 'https://lzwoshaunbaufmldozif.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_eD1IVR7N2MpEV8QJS22PEQ_neFR58ol';
+  function rememberInvite(c) {
+    try {
+      fetch(SUPABASE_URL + '/rest/v1/rpc/remember_invite', {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ p_code: c }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
 
   var m = location.pathname.match(/\/p\/([A-Za-z0-9-]{8,9})\/?$/) ||
           location.search.match(/[?&]k=([A-Za-z0-9-]{8,9})/);
@@ -85,7 +110,8 @@
   } else if (isIos) {
     open.href = SCHEME + '://p/' + code;
     iphone.classList.remove('hidden');
-    note.textContent = 'Nemáš aplikaci? Stáhni si ji, přihlas se a odkaz otevři znovu.';
+    document.getElementById('steps').classList.remove('hidden');
+    rememberInvite(code);
   } else {
     open.classList.add('hidden');
     android.classList.remove('hidden');
