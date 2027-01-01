@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zásady ochrany osobních údajů · LifeStorie</title>
+<style>
+  :root { --primary: #0f6e74; --chat: #e2725b; --text: #1b2629; --muted: #5d6b6e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--text); line-height: 1.55; background: #f6faf9; }
+  header { background: linear-gradient(135deg, var(--primary), var(--chat)); color: #fff; padding: 20px; }
+  header a { color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .5px; }
+  header nav { float: right; font-size: 14px; }
+  header nav a { font-weight: 600; margin-left: 12px; opacity: .9; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; background: #fff; }
+  h1 { font-size: 26px; margin: 8px 0 16px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; color: var(--primary); }
+  a { color: var(--primary); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+</style>
+</head>
+<body>
+<header><a href="/">LifeStorie</a><nav><a href="/en/privacy/">English</a></nav></header>
+<main>
+<h1>Zásady ochrany osobních údajů</h1>
+<h2>1. Kdo údaje zpracovává</h2>
+<p>Správcem osobních údajů je Intermex s.r.o., IČO 07608349, se sídlem Vojenova 7, 180 00 Praha, kontaktní e-mail <a href="mailto:info@lifestorieapp.com">info@lifestorieapp.com</a> (dále „my“). Tyto zásady popisují, jak aplikace LifeStorie (dále „aplikace“) zachází s vašimi údaji.</p>
+<h2>2. Jaké údaje zpracováváme</h2>
+<ul>
+<li>Údaje z přihlášení přes Google nebo Apple: identifikátor účtu, e-mail a jméno, které nám poskytovatel přihlášení předá. Heslo k účtu Google nebo Apple nikdy nevidíme.</li>
+<li>Profil: zobrazované jméno a profilový obrázek.</li>
+<li>Telefonní číslo, pokud ho dobrovolně ověříte SMS kódem. Slouží jen k tomu, aby vás mohli najít lidé, kteří mají vaše číslo v kontaktech.</li>
+<li>Obsah, který do aplikace vložíte: události (název, popis, místo, datum), fotografie, komentáře a seznam účastníků.</li>
+<li>Upozornění v aplikaci (např. že vás někdo přidal do události).</li>
+</ul>
+<h2>3. Kontakty v telefonu</h2>
+<p>Pokud povolíte přístup ke kontaktům, aplikace z telefonních čísel ve vašem telefonu vytvoří jednosměrné otisky (SHA-256) a odešle na server jen tyto otisky, nikoli čísla ani jména. Server je porovná s otisky ověřených čísel uživatelů aplikace. Uložíme jen vazby na kontakty, kteří aplikaci používají; otisky ostatních čísel neukládáme. Jména kontaktů zůstávají jen ve vašem telefonu. Počet porovnání je omezen, aby se funkce nedala zneužít.</p>
+<h2>4. Fotografie</h2>
+<p>Z každé fotografie aplikace v telefonu vytvoří zmenšené náhledy bez údajů o poloze (GPS). Údaje o poloze se mažou i z nahrávaného originálu. Fotografie vidí jen účastníci dané události, fotografie označené „Jen pro mě“ jen vy.</p>
+<h2>5. Proč údaje zpracováváme</h2>
+<ul>
+<li>Abychom vám mohli poskytovat aplikaci: účet, události, sdílení fotografií a komentářů s účastníky (plnění smlouvy).</li>
+<li>Párování kontaktů a ověření telefonu jen s vaším souhlasem, který můžete kdykoli odvolat (odebráním oprávnění ke kontaktům nebo smazáním účtu).</li>
+<li>Zabezpečení služby a ochrana před zneužitím (oprávněný zájem).</li>
+</ul>
+<p>Údaje neprodáváme, nepoužíváme k reklamě a neprofilujeme vás.</p>
+<h2>6. Kdo údaje vidí a kdo nám pomáhá</h2>
+<ul>
+<li>Účastníci události vidí její obsah a vaše jméno a profilový obrázek.</li>
+<li>Supabase (databáze, přihlášení a úložiště souborů); data jsou uložena v Evropské unii (Švédsko).</li>
+<li>Google a Apple jako poskytovatelé přihlášení; Google také pro mapy a našeptávání míst.</li>
+<li>Twilio jako odesílatel SMS kódů (jen pokud ověřujete telefon).</li>
+<li>Google (Firebase Cloud Messaging) a Apple pro doručování upozornění do telefonu; k tomu ukládáme identifikátor zařízení pro upozornění a jazyk telefonu.</li>
+<li>Když na iPhonu otevřete odkaz pozvánky bez nainstalované aplikace, uložíme na 2 hodiny kód pozvánky s jednosměrným otiskem vaší IP adresy, aby vám aplikace po instalaci otevřela správnou událost. Samotnou IP adresu neukládáme.</li>
+</ul>
+<p>S těmito zpracovateli máme uzavřené smluvní podmínky na ochranu údajů. Pokud by některý zpracovatel přenášel údaje mimo EU, děje se tak na základě standardních smluvních doložek nebo jiných záruk podle GDPR.</p>
+<h2>7. Jak dlouho údaje uchováváme</h2>
+<p>Údaje uchováváme, dokud máte účet. Smazanou událost nebo fotografii ostatní účastníci přestanou vidět hned; soubory mohou ještě po omezenou dobu zůstat v úložišti a zálohách, než je pročistíme. Po smazání účtu smažeme váš profil, vaše události bez dalších účastníků, všechny vámi nahrané fotografie a komentáře a vaše soubory v úložišti. Události, ve kterých byli další účastníci, převezme jeden z nich.</p>
+<h2>8. Vaše práva</h2>
+<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Účet i se všemi údaji smažete přímo v aplikaci: Profil → Nastavení → Váš účet → Smazat účet. Ostatní požadavky posílejte na <a href="mailto:info@lifestorieapp.com.">info@lifestorieapp.com.</a> Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://www.uoou.cz">www.uoou.cz</a>) nebo u dozorového úřadu ve vaší zemi.</p>
+<h2>9. Údaje v telefonu</h2>
+<p>Aplikace ukládá do telefonu kopii událostí, náhledů fotografií a nastavení, aby fungovala i bez internetu. Po odhlášení se tato data z telefonu smažou.</p>
+<h2>10. Děti</h2>
+<p>Aplikace není určena dětem mladším 15 let.</p>
+<h2>11. Změny</h2>
+<p>Tyto zásady můžeme aktualizovat; o podstatných změnách vás informujeme v aplikaci.</p>
+<p>Účinnost od 1. 1. 2027.</p>
+
+</main>
+<footer>Intermex s.r.o. · <a href="mailto:info@lifestorieapp.com">info@lifestorieapp.com</a></footer>
+</body>
+</html>
